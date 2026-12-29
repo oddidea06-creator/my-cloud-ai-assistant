@@ -1,0 +1,362 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>My Cloud AI Assistant | Setup</title>
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: Arial, sans-serif;
+}
+
+body {
+  min-height: 100vh;
+  background: linear-gradient(135deg, #07111f, #101e38, #172b4d);
+  color: white;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+}
+
+.container {
+  width: 100%;
+  max-width: 440px;
+  background: rgba(15, 27, 48, 0.96);
+  border: 1px solid #263b5e;
+  border-radius: 22px;
+  padding: 30px 24px;
+  box-shadow: 0 15px 50px #0008;
+}
+
+.logo {
+  width: 65px;
+  height: 65px;
+  margin: 0 auto 18px;
+  border-radius: 20px;
+  background: linear-gradient(135deg, #4285f4, #8b5cf6);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 32px;
+}
+
+h1 {
+  text-align: center;
+  font-size: 25px;
+  margin-bottom: 10px;
+}
+
+.subtitle {
+  text-align: center;
+  color: #9fb1ce;
+  font-size: 14px;
+  line-height: 1.6;
+  margin-bottom: 25px;
+}
+
+label {
+  display: block;
+  margin-bottom: 10px;
+  font-size: 14px;
+  color: #d9e5f8;
+}
+
+input {
+  width: 100%;
+  padding: 15px;
+  border-radius: 12px;
+  border: 1px solid #334969;
+  background: #091426;
+  color: white;
+  outline: none;
+  font-size: 15px;
+  margin-bottom: 15px;
+}
+
+input:focus {
+  border-color: #6099ff;
+}
+
+button {
+  width: 100%;
+  padding: 15px;
+  border: none;
+  border-radius: 12px;
+  background: linear-gradient(135deg, #4285f4, #7658ef);
+  color: white;
+  font-size: 16px;
+  font-weight: bold;
+  cursor: pointer;
+  margin-top: 10px;
+}
+
+button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.secondary {
+  background: #1c2c46;
+  border: 1px solid #334969;
+}
+
+.step {
+  display: none;
+}
+
+.step.active {
+  display: block;
+}
+
+.progress {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 25px;
+}
+
+.dot {
+  width: 32px;
+  height: 32px;
+  background: #243653;
+  color: #aabbd5;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.dot.active {
+  background: #4285f4;
+  color: white;
+}
+
+.status {
+  margin-top: 15px;
+  font-size: 13px;
+  color: #9fb1ce;
+  text-align: center;
+  line-height: 1.5;
+}
+
+.hidden {
+  display: none !important;
+}
+
+.success {
+  color: #60e6a0;
+}
+
+.error {
+  color: #ff8585;
+}
+
+.chatbox {
+  background: #091426;
+  border: 1px solid #334969;
+  border-radius: 12px;
+  padding: 15px;
+  min-height: 140px;
+  max-height: 300px;
+  overflow-y: auto;
+  margin-bottom: 15px;
+  white-space: pre-wrap;
+  line-height: 1.6;
+  font-size: 14px;
+}
+
+.message {
+  margin-bottom: 12px;
+}
+
+@media (max-width: 400px) {
+  .container {
+    padding: 24px 18px;
+  }
+  h1 {
+    font-size: 22px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+  <div id="welcome">
+    <div class="logo">✦</div>
+    <h1>My Cloud AI Assistant</h1>
+    <p class="subtitle">
+      Welcome to your personal AI assistant.<br>
+      Connect your Gemini API and complete setup.
+    </p>
+
+    <label for="apiKey">Gemini API Key</label>
+    <input id="apiKey" type="password"
+      placeholder="Enter your Gemini API Key"
+      autocomplete="off">
+
+    <button onclick="startSetup()">Continue →</button>
+
+    <p class="status" id="welcomeStatus">
+      Your key is not saved permanently in this demo interface.
+    </p>
+  </div>
+
+  <div id="setup" class="hidden">
+
+    <div class="progress">
+      <div class="dot active" id="dot1">1</div>
+      <div class="dot" id="dot2">2</div>
+      <div class="dot" id="dot3">3</div>
+    </div>
+
+    <div class="step active" id="step1">
+      <h1>Step 1</h1>
+      <p class="subtitle">API connection setup</p>
+      <p class="status">
+        Your Gemini API key has been entered.
+        The actual secure API connection will be configured next.
+      </p>
+      <button onclick="nextStep(2)">Next →</button>
+    </div>
+
+    <div class="step" id="step2">
+      <h1>Step 2</h1>
+      <p class="subtitle">Assistant configuration</p>
+      <label for="assistantName">Assistant Name</label>
+      <input id="assistantName" value="My Cloud AI Assistant">
+
+      <label for="language">Language</label>
+      <select id="language" style="width:100%;padding:14px;background:#091426;color:white;border-radius:12px;border:1px solid #334969">
+        <option>English</option>
+        <option>Hindi</option>
+        <option>Urdu</option>
+      </select>
+
+      <button onclick="nextStep(3)">Next →</button>
+      <button class="secondary" onclick="nextStep(1)">← Back</button>
+    </div>
+
+    <div class="step" id="step3">
+      <h1>Step 3</h1>
+      <p class="subtitle">Finish your setup</p>
+      <p class="status success">
+        Setup interface completed.<br>
+        Press Finish to open your assistant.
+      </p>
+      <button onclick="finishSetup()">Finish Setup ✓</button>
+      <button class="secondary" onclick="nextStep(2)">← Back</button>
+    </div>
+
+  </div>
+
+  <div id="dashboard" class="hidden">
+    <div class="logo">✦</div>
+    <h1 id="dashboardTitle">My Cloud AI Assistant</h1>
+    <p class="subtitle">Your assistant interface is ready.</p>
+
+    <div class="chatbox" id="chatbox">Assistant UI ready.
+Actual Gemini connection requires a secure API backend.</div>
+
+    <input id="userMessage" placeholder="Type your message...">
+    <button onclick="sendMessage()">Send Message →</button>
+    <button class="secondary" onclick="resetApp()">Reset Setup</button>
+    <p class="status" id="chatStatus">
+      AI connection is not yet configured.
+    </p>
+  </div>
+
+</div>
+
+<script>
+"use strict";
+
+let currentStep = 1;
+let geminiKey = "";
+
+function startSetup() {
+  const key = document.getElementById("apiKey").value.trim();
+
+  if (!key) {
+    document.getElementById("welcomeStatus").textContent =
+      "Please enter your Gemini API Key first.";
+    document.getElementById("welcomeStatus").className =
+      "status error";
+    return;
+  }
+
+  geminiKey = key;
+
+  document.getElementById("welcome").classList.add("hidden");
+  document.getElementById("setup").classList.remove("hidden");
+
+  showStep(1);
+}
+
+function showStep(step) {
+  currentStep = step;
+
+  document.querySelectorAll(".step").forEach(el => {
+    el.classList.remove("active");
+  });
+
+  document.getElementById("step" + step)
+    .classList.add("active");
+
+  document.querySelectorAll(".dot").forEach(el => {
+    el.classList.remove("active");
+  });
+
+  document.getElementById("dot" + step)
+    .classList.add("active");
+}
+
+function nextStep(step) {
+  showStep(step);
+}
+
+function finishSetup() {
+  const name = document.getElementById("assistantName").value.trim();
+
+  document.getElementById("setup").classList.add("hidden");
+  document.getElementById("dashboard").classList.remove("hidden");
+
+  document.getElementById("dashboardTitle").textContent =
+    name || "My Cloud AI Assistant";
+}
+
+function sendMessage() {
+  const message = document.getElementById("userMessage").value.trim();
+
+  if (!message) return;
+
+  const box = document.getElementById("chatbox");
+
+  box.textContent += "\n\nYou: " + message +
+    "\n\nAssistant: Gemini API backend is not connected yet.";
+
+  document.getElementById("userMessage").value = "";
+
+  document.getElementById("chatStatus").textContent =
+    "Interface working. Real AI replies require backend integration.";
+}
+
+function resetApp() {
+  geminiKey = "";
+
+  document.getElementById("apiKey").value = "";
+  document.getElementById("welcome").classList.remove("hidden");
+  document.getElementById("setup").classList.add("hidden");
+  document.getElementById("dashboard").classList.add("hidden");
+}
+</script>
+
+</body>
+</html>
