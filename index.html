@@ -7,84 +7,992 @@
 <title>My Cloud AI Assistant</title>
 
 <style>
-body {
+:root {
+  --bg: #080d18;
+  --panel: #101827;
+  --card: #141f31;
+  --border: #25334a;
+  --text: #f1f5ff;
+  --muted: #92a1ba;
+  --blue: #6385ff;
+  --cyan: #43d9e8;
+}
+
+* {
   margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
   font-family: Arial, sans-serif;
-  background: #0b1020;
-  color: white;
+  min-height: 100vh;
 }
 
-header {
-  background: #151d30;
-  padding: 20px;
-  text-align: center;
-  color: #55ddff;
-  font-size: 24px;
-}
-
-.container {
-  padding: 20px;
-  max-width: 600px;
-  margin: auto;
-}
-
-.card {
-  background: #18243a;
-  padding: 20px;
-  border-radius: 15px;
-  margin-bottom: 15px;
+button, input, textarea {
+  font: inherit;
 }
 
 button {
-  background: #00bcd4;
-  border: none;
+  cursor: pointer;
+}
+
+.app {
+  display: flex;
+  min-height: 100vh;
+}
+
+/* SIDEBAR */
+
+.sidebar {
+  width: 250px;
+  background: #0c1422;
+  border-right: 1px solid var(--border);
+  padding: 22px 15px;
+  position: fixed;
+  height: 100vh;
+  overflow-y: auto;
+  z-index: 10;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 30px;
+  padding: 0 10px;
+}
+
+.logo-icon {
+  width: 43px;
+  height: 43px;
+  background: linear-gradient(135deg, var(--blue), var(--cyan));
+  border-radius: 14px;
+  display: grid;
+  place-items: center;
+  font-size: 23px;
+}
+
+.logo h2 {
+  font-size: 17px;
+}
+
+.logo p {
+  color: var(--muted);
+  font-size: 11px;
+  margin-top: 4px;
+}
+
+.nav-title {
+  color: var(--muted);
+  font-size: 11px;
+  margin: 20px 10px 10px;
+  text-transform: uppercase;
+}
+
+.nav-btn {
+  width: 100%;
   padding: 12px;
+  border: 0;
   border-radius: 10px;
-  color: black;
-  font-weight: bold;
+  background: transparent;
+  color: #aab8cf;
+  text-align: left;
+  margin-bottom: 5px;
+  font-size: 14px;
 }
 
-input {
-  width: 90%;
-  padding: 12px;
-  margin: 10px 0;
+.nav-btn:hover,
+.nav-btn.active {
+  background: #202e49;
+  color: white;
+}
+
+.nav-btn.active {
+  border-left: 3px solid var(--cyan);
+}
+
+.sidebar-bottom {
+  margin-top: 30px;
+  padding: 14px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  font-size: 12px;
+}
+
+.status {
+  color: #fbbf24;
+  margin-top: 9px;
+}
+
+/* MAIN */
+
+.main {
+  margin-left: 250px;
+  width: calc(100% - 250px);
+  padding: 25px;
+}
+
+.topbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 30px;
+}
+
+.topbar h2 {
+  font-size: 23px;
+}
+
+.topbar p {
+  color: var(--muted);
+  font-size: 13px;
+  margin-top: 7px;
+}
+
+.top-actions {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+
+.icon-btn {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  color: white;
+  padding: 10px;
+  border-radius: 10px;
+}
+
+.avatar {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--blue), var(--cyan));
+  display: grid;
+  place-items: center;
+}
+
+/* HERO */
+
+.hero {
+  padding: 30px;
+  border: 1px solid #344b78;
+  border-radius: 20px;
+  background:
+    radial-gradient(circle at top right, #283e72, transparent 55%),
+    linear-gradient(135deg, #121d35, #101827);
+  margin-bottom: 25px;
+}
+
+.hero-label {
+  color: var(--cyan);
+  font-size: 12px;
+  margin-bottom: 15px;
+}
+
+.hero h1 {
+  font-size: clamp(25px, 4vw, 38px);
+  margin-bottom: 13px;
+}
+
+.hero p {
+  color: var(--muted);
+  line-height: 1.7;
+  max-width: 600px;
+}
+
+.primary-btn {
+  background: linear-gradient(135deg, var(--blue), #5267e8);
+  color: white;
+  border: 0;
+  border-radius: 10px;
+  padding: 13px 18px;
+  margin-top: 22px;
+}
+
+/* CARDS */
+
+.section-title {
+  font-size: 19px;
+  margin-bottom: 17px;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+  margin-bottom: 28px;
+}
+
+.card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  padding: 20px;
+  border-radius: 15px;
+  transition: 0.2s;
+}
+
+.card:hover {
+  border-color: var(--blue);
+  transform: translateY(-3px);
+}
+
+.card-icon {
+  font-size: 27px;
+  margin-bottom: 15px;
+}
+
+.card h3 {
+  font-size: 16px;
+  margin-bottom: 10px;
+}
+
+.card p {
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.card button {
+  margin-top: 17px;
+  background: #253657;
+  color: white;
+  border: 1px solid #354969;
   border-radius: 8px;
+  padding: 9px 12px;
 }
 
+/* WORKSPACE */
+
+.workspace {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  padding: 22px;
+  border-radius: 16px;
+  margin-bottom: 25px;
+}
+
+.chat-box {
+  min-height: 230px;
+  max-height: 400px;
+  overflow-y: auto;
+  padding: 15px 0;
+}
+
+.message {
+  padding: 12px 15px;
+  border-radius: 12px;
+  margin-bottom: 12px;
+  max-width: 85%;
+  line-height: 1.6;
+  font-size: 14px;
+  white-space: pre-wrap;
+}
+
+.message.ai {
+  background: #1b2940;
+}
+
+.message.user {
+  background: #344b85;
+  margin-left: auto;
+}
+
+.chat-input {
+  display: flex;
+  gap: 10px;
+  margin-top: 15px;
+}
+
+.chat-input input {
+  flex: 1;
+  min-width: 0;
+  background: #080f1b;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  color: white;
+  padding: 14px;
+  outline: none;
+}
+
+.chat-input input:focus {
+  border-color: var(--blue);
+}
+
+.chat-input button {
+  background: var(--blue);
+  color: white;
+  border: 0;
+  border-radius: 10px;
+  padding: 0 18px;
+}
+
+/* STATUS */
+
+.status-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 15px;
+}
+
+.stat {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 18px;
+}
+
+.stat p {
+  color: var(--muted);
+  font-size: 12px;
+  margin-bottom: 12px;
+}
+
+.stat h3 {
+  font-size: 20px;
+}
+
+.page {
+  display: none;
+}
+
+.page.active {
+  display: block;
+}
+
+.feature-panel {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 15px;
+  padding: 24px;
+  margin-bottom: 20px;
+}
+
+.feature-panel p {
+  color: var(--muted);
+  line-height: 1.7;
+  margin-top: 12px;
+}
+
+.feature-panel textarea {
+  width: 100%;
+  min-height: 150px;
+  margin-top: 20px;
+  padding: 15px;
+  background: #080f1b;
+  color: white;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  resize: vertical;
+}
+
+.feature-panel input {
+  width: 100%;
+  padding: 14px;
+  margin-top: 15px;
+  background: #080f1b;
+  border: 1px solid var(--border);
+  color: white;
+  border-radius: 10px;
+}
+
+.result {
+  margin-top: 15px;
+  background: #0b1220;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 15px;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  line-height: 1.6;
+}
+
+.small-note {
+  font-size: 12px;
+  color: var(--muted);
+  margin-top: 12px;
+}
+
+.mobile-menu {
+  display: none;
+}
+
+/* MOBILE */
+
+@media (max-width: 900px) {
+  .sidebar {
+    width: 220px;
+  }
+
+  .main {
+    margin-left: 220px;
+    width: calc(100% - 220px);
+    padding: 18px;
+  }
+
+  .grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 650px) {
+  .sidebar {
+    display: none;
+    width: 260px;
+    box-shadow: 0 0 30px #000;
+  }
+
+  .sidebar.open {
+    display: block;
+  }
+
+  .main {
+    margin-left: 0;
+    width: 100%;
+    padding: 15px;
+  }
+
+  .mobile-menu {
+    display: block;
+  }
+
+  .grid {
+    grid-template-columns: 1fr;
+  }
+
+  .status-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .hero {
+    padding: 23px;
+  }
+
+  .topbar h2 {
+    font-size: 19px;
+  }
+
+  .message {
+    max-width: 95%;
+  }
+}
 </style>
 </head>
 
 <body>
 
-<header>🤖 My Cloud AI Assistant</header>
+<div class="app">
 
-<div class="container">
+<!-- SIDEBAR -->
 
-<div class="card">
-<h2>AI Chat</h2>
-<input placeholder="Ask your AI anything">
-<button>Send</button>
+<aside class="sidebar" id="sidebar">
+
+  <div class="logo">
+    <div class="logo-icon">✦</div>
+    <div>
+      <h2>My Cloud AI</h2>
+      <p>Personal AI Workspace</p>
+    </div>
+  </div>
+
+  <p class="nav-title">Main</p>
+
+  <button class="nav-btn active" data-page="dashboard">🏠 Dashboard</button>
+  <button class="nav-btn" data-page="chat">🤖 AI Chat</button>
+  <button class="nav-btn" data-page="agent">🧠 AI Agent</button>
+
+  <p class="nav-title">AI Tools</p>
+
+  <button class="nav-btn" data-page="coding">💻 Code Builder</button>
+  <button class="nav-btn" data-page="video">🎬 Video Creator</button>
+  <button class="nav-btn" data-page="research">🌐 Web Research</button>
+
+  <p class="nav-title">Workspace</p>
+
+  <button class="nav-btn" data-page="memory">☁️ Cloud Memory</button>
+  <button class="nav-btn" data-page="projects">📁 Projects</button>
+  <button class="nav-btn" data-page="files">📂 File Manager</button>
+  <button class="nav-btn" data-page="automation">⚡ Automation</button>
+  <button class="nav-btn" data-page="settings">⚙️ Settings</button>
+
+  <div class="sidebar-bottom">
+    <strong>System Status</strong>
+    <p class="status">● Frontend Demo</p>
+    <p class="small-note">AI Backend not connected</p>
+  </div>
+
+</aside>
+
+<!-- MAIN CONTENT -->
+
+<main class="main">
+
+<header class="topbar">
+  <div>
+    <button class="icon-btn mobile-menu" id="menuBtn">☰</button>
+    <h2 id="pageTitle">Dashboard</h2>
+    <p>Your personal AI workspace</p>
+  </div>
+
+  <div class="top-actions">
+    <button class="icon-btn" id="newChat">＋ New Chat</button>
+    <div class="avatar">AI</div>
+  </div>
+</header>
+
+<!-- DASHBOARD -->
+
+<section class="page active" id="dashboard">
+
+  <div class="hero">
+    <div class="hero-label">✦ PERSONAL AI ASSISTANT</div>
+    <h1>Welcome to My Cloud AI</h1>
+    <p>
+      Your personal workspace for AI chat, coding, creative projects,
+      research, memory and intelligent automation.
+    </p>
+    <button class="primary-btn" onclick="showPage('chat')">
+      Start Conversation →
+    </button>
+  </div>
+
+  <h3 class="section-title">AI Workspace</h3>
+
+  <div class="grid">
+
+    <div class="card">
+      <div class="card-icon">🤖</div>
+      <h3>AI Chat</h3>
+      <p>Talk with your personal AI assistant.</p>
+      <button onclick="showPage('chat')">Open Chat →</button>
+    </div>
+
+    <div class="card">
+      <div class="card-icon">🧠</div>
+      <h3>AI Agent</h3>
+      <p>Plan tasks and organize your AI workflow.</p>
+      <button onclick="showPage('agent')">Open Agent →</button>
+    </div>
+
+    <div class="card">
+      <div class="card-icon">💻</div>
+      <h3>Code Builder</h3>
+      <p>Create HTML, CSS and JavaScript projects.</p>
+      <button onclick="showPage('coding')">Open Builder →</button>
+    </div>
+
+    <div class="card">
+      <div class="card-icon">🎬</div>
+      <h3>Video Creator</h3>
+      <p>Create scripts, storyboards and animation ideas.</p>
+      <button onclick="showPage('video')">Open Creator →</button>
+    </div>
+
+    <div class="card">
+      <div class="card-icon">☁️</div>
+      <h3>Cloud Memory</h3>
+      <p>Prepare a personal memory and knowledge workspace.</p>
+      <button onclick="showPage('memory')">Open Memory →</button>
+    </div>
+
+    <div class="card">
+      <div class="card-icon">🌐</div>
+      <h3>Web Research</h3>
+      <p>Prepare research tasks and information searches.</p>
+      <button onclick="showPage('research')">Open Research →</button>
+    </div>
+
+    <div class="card">
+      <div class="card-icon">📁</div>
+      <h3>Projects</h3>
+      <p>Organize your future AI projects.</p>
+      <button onclick="showPage('projects')">Open Projects →</button>
+    </div>
+
+    <div class="card">
+      <div class="card-icon">📂</div>
+      <h3>File Manager</h3>
+      <p>Choose local files and prepare file workflows.</p>
+      <button onclick="showPage('files')">Open Files →</button>
+    </div>
+
+    <div class="card">
+      <div class="card-icon">⚡</div>
+      <h3>Automation</h3>
+      <p>Plan repeatable tasks and AI workflows.</p>
+      <button onclick="showPage('automation')">Open Automation →</button>
+    </div>
+
+  </div>
+
+  <h3 class="section-title">System Overview</h3>
+
+  <div class="status-grid">
+    <div class="stat">
+      <p>AI Connection</p>
+      <h3>Not Connected</h3>
+    </div>
+
+    <div class="stat">
+      <p>Cloud Database</p>
+      <h3>Not Connected</h3>
+    </div>
+
+    <div class="stat">
+      <p>Agent Status</p>
+      <h3>Frontend Only</h3>
+    </div>
+  </div>
+
+</section>
+
+<!-- CHAT -->
+
+<section class="page" id="chat">
+
+  <div class="workspace">
+    <h3>🤖 AI Chat</h3>
+    <p class="small-note">
+      This is a local demo chat. Connect an AI backend to get real AI responses.
+    </p>
+
+    <div class="chat-box" id="chatBox">
+      <div class="message ai">
+        Hello! Welcome to My Cloud AI Assistant.
+
+        My dashboard is ready. The real AI Brain will be connected in the next development phase.
+      </div>
+    </div>
+
+    <div class="chat-input">
+      <input id="chatInput" placeholder="Ask your assistant something..." />
+      <button id="sendBtn">Send</button>
+    </div>
+  </div>
+
+</section>
+
+<!-- AGENT -->
+
+<section class="page" id="agent">
+
+  <div class="feature-panel">
+    <h3>🧠 AI Agent</h3>
+    <p>
+      Describe a task you want your future AI Agent to plan.
+      Real automatic execution will be added through a secure backend.
+    </p>
+
+    <textarea id="agentInput" placeholder="Example: Build a YouTube animation project with script, scenes and code."></textarea>
+
+    <button class="primary-btn" onclick="planTask()">Create Task Plan</button>
+
+    <div class="result" id="agentResult">Your task plan will appear here.</div>
+  </div>
+
+</section>
+
+<!-- CODE BUILDER -->
+
+<section class="page" id="coding">
+
+  <div class="feature-panel">
+    <h3>💻 Code Builder</h3>
+    <p>Write and edit your HTML, CSS or JavaScript code.</p>
+
+    <textarea id="codeInput" placeholder="Write your code here..."></textarea>
+
+    <button class="primary-btn" onclick="previewCode()">Preview HTML</button>
+    <button class="primary-btn" onclick="downloadCode()">Download HTML</button>
+
+    <div class="result" id="codeResult">Preview information will appear here.</div>
+
+    <p class="small-note">
+      Preview runs in a separate sandboxed window. Do not paste untrusted code.
+    </p>
+  </div>
+
+</section>
+
+<!-- VIDEO CREATOR -->
+
+<section class="page" id="video">
+
+  <div class="feature-panel">
+    <h3>🎬 Video Creator</h3>
+    <p>Prepare a video idea, script and storyboard outline.</p>
+
+    <input id="videoTopic" placeholder="Enter your video topic..."/>
+
+    <button class="primary-btn" onclick="createVideoPlan()">Create Video Plan</button>
+
+    <div class="result" id="videoResult">Your video plan will appear here.</div>
+  </div>
+
+</section>
+
+<!-- RESEARCH -->
+
+<section class="page" id="research">
+
+  <div class="feature-panel">
+    <h3>🌐 Web Research</h3>
+    <p>
+      Prepare your research query. Live web search and source citations
+      will be connected through a backend later.
+    </p>
+
+    <input id="researchInput" placeholder="What do you want to research?"/>
+
+    <button class="primary-btn" onclick="prepareResearch()">Prepare Research</button>
+
+    <div class="result" id="researchResult">Your research request will appear here.</div>
+  </div>
+
+</section>
+
+<!-- MEMORY -->
+
+<section class="page" id="memory">
+
+  <div class="feature-panel">
+    <h3>☁️ Cloud Memory</h3>
+    <p>
+      Save a note locally in this browser. This is not yet cloud storage
+      or persistent AI memory.
+    </p>
+
+    <textarea id="memoryInput" placeholder="Write a note or project instruction..."></textarea>
+
+    <button class="primary-btn" onclick="saveMemory()">Save Note</button>
+
+    <button class="primary-btn" onclick="clearMemory()">Clear Notes</button>
+
+    <div class="result" id="memoryResult">Your saved notes will appear here.</div>
+  </div>
+
+</section>
+
+<!-- PROJECTS -->
+
+<section class="page" id="projects">
+
+  <div class="feature-panel">
+    <h3>📁 Projects</h3>
+    <p>Create a local project list for your workspace.</p>
+
+    <input id="projectInput" placeholder="Enter project name..."/>
+
+    <button class="primary-btn" onclick="addProject()">Add Project</button>
+
+    <div class="result" id="projectResult">No projects added yet.</div>
+  </div>
+
+</section>
+
+<!-- FILE MANAGER -->
+
+<section class="page" id="files">
+
+  <div class="feature-panel">
+    <h3>📂 File Manager</h3>
+    <p>Choose a file from your device to view its name and size.</p>
+
+    <input type="file" id="fileInput"/>
+
+    <div class="result" id="fileResult">No file selected.</div>
+  </div>
+
+</section>
+
+<!-- AUTOMATION -->
+
+<section class="page" id="automation">
+
+  <div class="feature-panel">
+    <h3>⚡ Automation</h3>
+    <p>
+      Prepare an automation task. Actual execution will require approved
+      tools and a secure backend.
+    </p>
+
+    <textarea id="automationInput" placeholder="Describe the task you want to automate..."></textarea>
+
+    <button class="primary-btn" onclick="prepareAutomation()">Prepare Automation</button>
+
+    <div class="result" id="automationResult">No task prepared yet.</div>
+  </div>
+
+</section>
+
+<!-- SETTINGS -->
+
+<section class="page" id="settings">
+
+  <div class="feature-panel">
+    <h3>⚙️ Settings</h3>
+    <p>My Cloud AI Assistant configuration.</p>
+
+    <div class="result">
+      Frontend Version: 1.0
+
+      AI Provider: Not Connected
+
+      Backend: Not Connected
+
+      Cloud Database: Not Connected
+
+      Security: Browser Demo
+
+      Development Mode: Enabled
+    </div>
+
+    <p class="small-note">
+      API keys must be stored securely on the backend, never in public HTML.
+    </p>
+  </div>
+
+</section>
+
+</main>
 </div>
 
-<div class="card">
-<h2>💻 Code Builder</h2>
-<p>Build apps and generate code with AI.</p>
-<button>Open Code Builder</button>
-</div>
+<script>
 
-<div class="card">
-<h2>🎬 Video Creator</h2>
-<p>Create stories, animations and videos.</p>
-<button>Open Video Creator</button>
-</div>
+/* NAVIGATION */
 
-<div class="card">
-<h2>☁️ Cloud Memory</h2>
-<p>AI project memory and saved files.</p>
-<button>Open Memory</button>
-</div>
+function showPage(pageId) {
+  document.querySelectorAll(".page").forEach(page => {
+    page.classList.remove("active");
+  });
 
-</div>
+  document.querySelectorAll(".nav-btn").forEach(btn => {
+    btn.classList.remove("active");
+  });
 
-</body>
-</html>
+  const target = document.getElementById(pageId);
+
+  if (target) {
+    target.classList.add("active");
+  }
+
+  const activeBtn = document.querySelector(
+    '.nav-btn[data-page="' + pageId + '"]'
+  );
+
+  if (activeBtn) {
+    activeBtn.classList.add("active");
+  }
+
+  const titles = {
+    dashboard: "Dashboard",
+    chat: "AI Chat",
+    agent: "AI Agent",
+    coding: "Code Builder",
+    video: "Video Creator",
+    research: "Web Research",
+    memory: "Cloud Memory",
+    projects: "Projects",
+    files: "File Manager",
+    automation: "Automation",
+    settings: "Settings"
+  };
+
+  document.getElementById("pageTitle").textContent =
+    titles[pageId] || "My Cloud AI";
+
+  document.getElementById("sidebar").classList.remove("open");
+}
+
+document.querySelectorAll(".nav-btn").forEach(btn => {
+  btn.addEventListener("click", () => {
+    showPage(btn.dataset.page);
+  });
+});
+
+document.getElementById("menuBtn").addEventListener("click", () => {
+  document.getElementById("sidebar").classList.toggle("open");
+});
+
+document.getElementById("newChat").addEventListener("click", () => {
+  showPage("chat");
+  document.getElementById("chatBox").innerHTML = "";
+});
+
+/* DEMO CHAT */
+
+function sendMessage() {
+  const input = document.getElementById("chatInput");
+  const box = document.getElementById("chatBox");
+  const message = input.value.trim();
+
+  if (!message) return;
+
+  const userMsg = document.createElement("div");
+  userMsg.className = "message user";
+  userMsg.textContent = message;
+  box.appendChild(userMsg);
+
+  input.value = "";
+
+  const aiMsg = document.createElement("div");
+  aiMsg.className = "message ai";
+  aiMsg.textContent =
+    "Your message has been received by the demo interface. " +
+    "The real AI Brain is not connected yet. " +
+    "We will connect the Gemini API through a secure backend.";
+
+  box.appendChild(aiMsg);
+  box.scrollTop = box.scrollHeight;
+}
+
+document.getElementById("sendBtn").addEventListener("click", sendMessage);
+
+document.getElementById("chatInput").addEventListener("keydown", e => {
+  if (e.key === "Enter") sendMessage();
+});
+
+/* AGENT DEMO */
+
+function planTask() {
+  const task = document.getElementById("agentInput").value.trim();
+
+  if (!task) {
+    alert("Please enter a task first.");
+    return;
+  }
+
+  document.getElementById("agentResult").textContent =
+    "TASK RECEIVED\n\n" +
+    "1. Understand the request\n" +
+    "2. Divide it into smaller tasks\n" +
+    "3. Prepare required tools\n" +
+    "4. Execute after backend connection\n" +
+    "5. Check the result\n\n" +
+    "Your task:\n" + task +
+    "\n\nThis is a demo plan, not real AI execution.";
+}
+
+/* CODE PREVIEW */
+
+function previewCode() {
+  const code = document.getElementById("codeInput").value;
+
+  if (!code.trim()) {
+    alert("Please enter HTML code.");
+    return;
+  }
+
+  const win = window.open("", "_blank");
+
+  if (!win) {
+    document.getElementById("codeResult").textContent =
+      "Preview blocked. Allow popups in your browser.";
+    return;
+  }
+
+  win.docume
